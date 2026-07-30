@@ -2,8 +2,6 @@ package tests;
 
 import base.BaseTest;
 import org.json.JSONObject;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utils.DataDriven;
