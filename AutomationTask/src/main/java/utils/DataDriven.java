@@ -1,0 +1,25 @@
+package utils;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
+
+import java.io.FileReader;
+import java.io.IOException;
+
+public class DataDriven {
+    private static final String FILE_PATH = "D:\\Testing Diploma\\JAVA\\Automation Task\\AutomationTask\\src\\test\\resources\\testData\\testData.json";
+
+    public static JSONObject jsonReader() throws IOException {
+        FileReader reader = new FileReader(FILE_PATH);
+        JSONTokener tokener = new JSONTokener(reader);
+        JSONObject jsonObject = new JSONObject(tokener);
+        reader.close();
+        return jsonObject;
+    }
+
+    public static JSONObject getObject(String key) throws IOException {
+        return jsonReader().getJSONObject(key);
+    }
+
+}
