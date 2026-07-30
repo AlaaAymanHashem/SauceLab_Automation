@@ -8,7 +8,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class DataDriven {
-    private static final String FILE_PATH = "D:\\Testing Diploma\\JAVA\\Automation Task\\AutomationTask\\src\\test\\resources\\testData\\testData.json";
+    private static final String FILE_PATH = "D:\\Testing Diploma\\JAVA\\SauceLab_Automation\\AutomationTask\\src\\test\\resources\\testData\\testData.json";
 
     public static JSONObject jsonReader() throws IOException {
         FileReader reader = new FileReader(FILE_PATH);

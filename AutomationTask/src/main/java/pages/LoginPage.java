@@ -15,9 +15,15 @@ public class LoginPage {
     private final By LOGIN_BUTTON = By.id("login-button");
     private final By ERROR_MESSAGE = By.tagName("h3");
 
-    public void login(String userName, String password){
+    public void setUserName(String userName){
         driver.findElement(USERNAME_FIELD).sendKeys(userName);
+    }
+
+    public void setPassword(String password){
         driver.findElement(PASSWORD_FIELD).sendKeys(password);
+    }
+
+    public void clickLoginButton(){
         driver.findElement(LOGIN_BUTTON).click();
     }
     public String getErrorMessage(){

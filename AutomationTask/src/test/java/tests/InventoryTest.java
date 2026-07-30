@@ -8,7 +8,10 @@ import static org.testng.Assert.assertTrue;
 public class InventoryTest extends BaseTest {
     @Test
     public void testInventoryPageElementsAfterLogin(){
-        loginPage.login("standard_user","secret_sauce");
+        loginPage.setUserName("standard_user");
+        loginPage.setPassword("secret_sauce");
+        loginPage.clickLoginButton();
+
         String pageTitle = inventoryPage.getPageTitle();
         boolean isCartIconDisplayed = inventoryPage.isCartIconDisplayed();
         int inventoryItemsCount = inventoryPage.getItemsCount();

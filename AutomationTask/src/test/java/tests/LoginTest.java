@@ -2,6 +2,8 @@ package tests;
 
 import base.BaseTest;
 import org.json.JSONObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utils.DataDriven;
@@ -12,14 +14,18 @@ public class LoginTest extends BaseTest {
 
     @Test(dataProvider = "validLoginData")
     public void testSuccessfulLogin(String userName, String password){
-        loginPage.login(userName,password);
+        loginPage.setUserName(userName);
+        loginPage.setPassword(password);
+        loginPage.clickLoginButton();
 
         assertTrue(driver.getCurrentUrl().contains("/inventory.html"),"The URL is wrong");
     }
 
     @Test(dataProvider = "invalidLoginData")
     public void testInvalidLogin(String userName, String password){
-        loginPage.login(userName, password);
+        loginPage.setUserName(userName);
+        loginPage.setPassword(password);
+        loginPage.clickLoginButton();
         String errorMessage = loginPage.getErrorMessage();
 
         assertTrue(errorMessage.contains("Username and password do not match"), "The message does not contain Username and password do not match");
@@ -27,7 +33,9 @@ public class LoginTest extends BaseTest {
 
     @Test(dataProvider = "missingPasswordLoginData")
     public void testLoginWithoutPassword(String userName, String password){
-        loginPage.login(userName, password);
+        loginPage.setUserName(userName);
+        loginPage.setPassword(password);
+        loginPage.clickLoginButton();
         String errorMessage = loginPage.getErrorMessage();
 
         assertTrue(errorMessage.contains("Password is required"));
