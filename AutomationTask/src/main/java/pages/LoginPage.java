@@ -23,8 +23,9 @@ public class LoginPage {
         driver.findElement(PASSWORD_FIELD).sendKeys(password);
     }
 
-    public void clickLoginButton(){
+    public InventoryPage clickLoginButton(){
         driver.findElement(LOGIN_BUTTON).click();
+        return new InventoryPage(driver);
     }
     public String getErrorMessage(){
         return driver.findElement(ERROR_MESSAGE).getText();

@@ -2,6 +2,9 @@ package tests;
 
 import base.BaseTest;
 import org.testng.annotations.Test;
+
+import java.util.Objects;
+
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
@@ -10,7 +13,7 @@ public class InventoryTest extends BaseTest {
     public void testInventoryPageElementsAfterLogin(){
         loginPage.setUserName("standard_user");
         loginPage.setPassword("secret_sauce");
-        loginPage.clickLoginButton();
+        var inventoryPage = loginPage.clickLoginButton();
 
         String pageTitle = inventoryPage.getPageTitle();
         boolean isCartIconDisplayed = inventoryPage.isCartIconDisplayed();
