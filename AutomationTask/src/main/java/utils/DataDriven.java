@@ -24,4 +24,12 @@ public class DataDriven {
         return jsonReader().getJSONObject(key);
     }
 
+    public static List<String> getStringList(String key) throws IOException {
+        JSONArray array = jsonReader().getJSONArray(key);
+        List<String> values = new ArrayList<>();
+        for (int i = 0; i < array.length(); i++) {
+            values.add(array.getString(i));
+        }
+        return values;
+    }
 }

@@ -24,4 +24,21 @@ public class InventoryTest extends BaseTest {
         assertEquals(inventoryItemsCount,6, "The count of inventory items is not equal to 6");
     }
 
+    @Test
+    public void testSocialLinks(){
+        loginPage.setUserName("standard_user");
+        loginPage.setPassword("secret_sauce");
+        var inventoryPage = loginPage.clickLoginButton();
+
+        String linkedInUrl = inventoryPage.clickLinkedInAndGetUrl();
+        assertTrue(linkedInUrl.contains("linkedin"), "LinkedIn URL is wrong: " + linkedInUrl);
+
+        String facebookUrl = inventoryPage.clickFacebookAndGetUrl();
+        assertTrue(facebookUrl.contains("facebook"), "Facebook URL is wrong: " + facebookUrl);
+
+        String twitterUrl = inventoryPage.clickTwitterAndGetUrl();
+        assertTrue(twitterUrl.contains("x.com"), "X (Twitter) URL is wrong: " + twitterUrl);
+    }
+
+
 }
