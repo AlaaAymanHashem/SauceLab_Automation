@@ -6,6 +6,8 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utils.DataDriven;
 
+import java.util.Objects;
+
 import static org.testng.Assert.assertTrue;
 
 public class LoginTest extends BaseTest {
@@ -16,7 +18,7 @@ public class LoginTest extends BaseTest {
         loginPage.setPassword(password);
         loginPage.clickLoginButton();
 
-        assertTrue(driver.getCurrentUrl().contains("/inventory.html"),"The URL is wrong");
+        assertTrue(Objects.requireNonNull(driver.getCurrentUrl()).contains("/inventory.html"),"The URL is wrong");
     }
 
     @Test(dataProvider = "invalidLoginData")

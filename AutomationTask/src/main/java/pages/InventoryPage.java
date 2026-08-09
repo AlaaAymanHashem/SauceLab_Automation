@@ -27,6 +27,8 @@ public class InventoryPage {
     private final By ITEM_BUTTON = By.tagName("button");
     private final By ITEM_NAME = By.className("inventory_item_name");
     private final By ITEM_PRICE = By.className("inventory_item_price");
+    private final By BURGER_MENU = By.id("react-burger-menu-btn");
+    private final By LOGOUT_BUTTON = By.id("logout_sidebar_link");
 
 
     private WebElement waitFor(By locator) {
@@ -100,6 +102,25 @@ public class InventoryPage {
     public void addProductToCart(String productName){
         WebElement item = getItemContainer(productName);
         item.findElement(ITEM_BUTTON).click();
+    }
+
+    public String getProductButtonText(String productName){
+        WebElement item = getItemContainer(productName);
+        return item.findElement(ITEM_BUTTON).getText();
+    }
+
+    public Double getProductPrice(String productName){
+        WebElement item = getItemContainer(productName);
+        String priceText = item.findElement(ITEM_PRICE).getText();
+        return Double.parseDouble(priceText.replace("$","").trim());
+    }
+
+    public LoginPage logout(){
+        driver.findElement(BURGER_MENU).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(LOGOUT_BUTTON))
+                .click();
+        return new LoginPage(driver);
     }
 
 }

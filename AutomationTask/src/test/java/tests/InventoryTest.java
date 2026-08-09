@@ -3,7 +3,6 @@ package tests;
 import base.BaseTest;
 import org.testng.annotations.Test;
 
-import java.util.Objects;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
